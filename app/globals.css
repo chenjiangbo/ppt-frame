@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --primary: #ec5b13;
+  --background: #1a120e;
+  --surface: #2a1d17;
+  --border: #3d2b22;
+  --text-strong: #fffaf6;
+  --text-muted: #a79488;
+  --text-soft: #85746a;
+  --slide-bg: #120a06;
+  --slide-surface: #2a1d17;
+  --slide-placeholder: rgba(236, 91, 19, 0.05);
+  --slide-body: #f6ece6;
+  --slide-card: #33241d;
+  --slide-note: #3a281f;
+}
+
+html.theme-light {
+  --primary: #dd5a18;
+  --background: #f6efe8;
+  --surface: #fff8f2;
+  --border: #ead8cb;
+  --text-strong: #241913;
+  --text-muted: #7d6a60;
+  --text-soft: #9a867b;
+  --slide-bg: #fffdf9;
+  --slide-surface: #fff7ef;
+  --slide-placeholder: rgba(221, 90, 24, 0.08);
+  --slide-body: #3f2f26;
+  --slide-card: #f1e4d8;
+  --slide-note: #f4e7db;
+}
+
+@theme {
+  --color-primary: var(--primary);
+  --color-background-light: #f8f6f6;
+  --color-background-dark: var(--background);
+  --color-surface-dark: var(--surface);
+  --color-border-dark: var(--border);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--text-strong);
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  .print-page {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
